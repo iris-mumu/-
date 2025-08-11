@@ -1,0 +1,141 @@
+<template>
+  <div class="box">
+    <div class="title">
+      <p>数据统计</p>
+      <img src="../../images/dataScreen-title.png" alt="">
+    </div>
+    <div class="charts" ref="charts"></div>
+  
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import * as echarts from 'echarts'
+// 组件逻辑
+let charts = ref()
+onMounted(()=>{
+  const mycharts = echarts.init(charts.value) 
+  let option = {
+  dataset: [
+    {
+      source: [
+        ['Product', 'Sales', 'Price', 'Year'],
+        ['Cake', 123, 32, 2011],
+        ['Cereal', 231, 14, 2011],
+        ['Tofu', 235, 5, 2011],
+        ['Dumpling', 341, 25, 2011],
+        ['Biscuit', 122, 29, 2011],
+        ['Cake', 143, 30, 2012],
+        ['Cereal', 201, 19, 2012],
+        ['Tofu', 255, 7, 2012],
+        ['Dumpling', 241, 27, 2012],
+        ['Biscuit', 102, 34, 2012],
+        ['Cake', 153, 28, 2013],
+        ['Cereal', 181, 21, 2013],
+        ['Tofu', 395, 4, 2013],
+        ['Dumpling', 281, 31, 2013],
+        ['Biscuit', 92, 39, 2013],
+        ['Cake', 223, 29, 2014],
+        ['Cereal', 211, 17, 2014],
+        ['Tofu', 345, 3, 2014],
+        ['Dumpling', 211, 35, 2014],
+        ['Biscuit', 72, 24, 2014]
+      ]
+    },
+    {
+      transform: {
+        type: 'filter',
+        config: { dimension: 'Year', value: 2011 }
+      }
+    },
+    {
+      transform: {
+        type: 'filter',
+        config: { dimension: 'Year', value: 2012 }
+      }
+    },
+    {
+      transform: {
+        type: 'filter',
+        config: { dimension: 'Year', value: 2013 }
+      }
+    }
+  ],
+  series: [
+    {
+      type: 'pie',
+      radius: 50,
+      center: ['50%', '25%'],
+      datasetIndex: 1
+    },
+    {
+      type: 'pie',
+      radius: 50,
+      center: ['50%', '50%'],
+      datasetIndex: 2
+    },
+    {
+      type: 'pie',
+      radius: 50,
+      center: ['50%', '75%'],
+      datasetIndex: 3
+    }
+  ],
+
+  // Optional. Only for responsive layout:
+  media: [
+    {
+      query: { minAspectRatio: 1 },
+      option: {
+        series: [
+          { center: ['25%', '50%'] },
+          { center: ['50%', '50%'] },
+          { center: ['75%', '50%'] }
+        ]
+      }
+    },
+    {
+      option: {
+        series: [
+          { center: ['50%', '25%'] },
+          { center: ['50%', '50%'] },
+          { center: ['50%', '75%'] }
+        ]
+      }
+    }
+  ]
+};
+  mycharts.setOption(option)
+})
+</script>
+
+<style scoped>
+/* 样式 */
+.box{
+   width: 100%;
+  height: 100%;
+  background: url(../../images//dataScreen-main-lc.png) no-repeat;
+  background-size: 100% 100%;
+  margin-top: 15px;
+
+  .title {
+    margin-left: 20px;
+    margin-top: 5px;
+
+    p {
+      color: white;
+      font-size: 20px;
+    }
+
+    img {
+      margin-top: 8px;
+    }
+  }
+
+  .charts {
+    width: 100%;
+    height: 100%;
+  }
+}
+</style>

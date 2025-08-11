@@ -1,0 +1,47 @@
+import { createApp } from 'vue'
+import App from '@/App.vue'
+
+//style
+import '@/styles/index.scss'
+
+//引入element-plus插件和样式
+import ElementPlus from 'element-plus'
+import 'element-plus/dist/index.css'
+
+//@ts-ignore
+import zhCn from 'element-plus/es/locale/lang/zh-cn'
+//暗黑模式css
+import 'element-plus/theme-chalk/dark/css-vars.css'
+
+// @ts-ignore
+import 'virtual:svg-icons-register'
+
+import gloalComponent from '@/components'
+
+import pinia from './router'
+
+import router from './store'
+
+import './permisstion'
+
+//获取应用实例app
+const app = createApp(App)
+
+//引入自定义指令
+import { isHasButton } from '@/directive/has'
+isHasButton(app)
+
+//安装插件
+app.use(ElementPlus, {
+  locale: zhCn,
+});
+
+app.use(gloalComponent)
+app.use(router)
+app.use(pinia)
+// console.log(import.meta.env);
+
+//将应用挂载到挂载点上
+app.mount('#app')
+
+

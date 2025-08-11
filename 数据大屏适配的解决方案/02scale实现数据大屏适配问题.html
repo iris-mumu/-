@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 100vw;
+      height: 100vh;
+      background: url(./bg.png) no-repeat;
+      background-size: cover;
+
+    }
+
+    .box {
+      position: fixed;
+      width: 1920px;
+      height: 1080px;
+      background: gray;
+      transform-origin: left top;
+      left: 50%;
+      top: 505;
+    }
+
+    .top {
+
+      width: 100px;
+      height: 100px;
+      background: pink;
+      margin-left: 50px;
+
+    }
+
+    .bottom {
+      width: 100px;
+      height: 100px;
+      background: greenyellow;
+      margin-left: 50px;
+      margin-top: 100px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="box">
+      <div class="top">祖国的花都</div>
+      <div class="bottom">花园指甲</div>
+    </div>
+  </div>
+</body>
+
+</html>
+<script>
+  //js控制数据大屏的放大缩小
+  let box = document.querySelector('.box')
+  box.style.transform = `scale(${getScale()}) transform(-50%,-50%)`
+  //计算缩放比例
+  function getScale(w = 1920, h = 1080) {
+    const ww = window.innerWidth / w
+    const wh = window.innerHeight / h
+    return ww < wh ? ww : wh
+  }
+  window.onreset = () => {
+    box.style.transform = `scale(${getScale()}) transform(-50%,-50%)`
+
+  }
+
+</script>
